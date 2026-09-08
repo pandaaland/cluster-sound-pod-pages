@@ -253,6 +253,77 @@
       font-weight: 600;
       text-transform: uppercase;
     }
+    .license-card {
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background: var(--bg-card);
+    }
+    .license-intro {
+      padding: 22px 24px 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+    .license-table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border-color);
+      -webkit-overflow-scrolling: touch;
+    }
+    .license-table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+    .license-table th,
+    .license-table td {
+      padding: 14px 16px;
+      border-right: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      text-align: left;
+      vertical-align: top;
+    }
+    .license-table th:last-child,
+    .license-table td:last-child {
+      border-right: 0;
+    }
+    .license-table tr:last-child th,
+    .license-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .license-table thead th {
+      color: #fff;
+      background: rgba(99, 102, 241, 0.12);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .license-table tbody th {
+      width: 122px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.025);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .license-table .ok {
+      color: #67e8f9;
+      font-weight: 700;
+    }
+    .license-table .no {
+      color: #fda4af;
+      font-weight: 700;
+    }
+    .license-notes {
+      padding: 18px 24px 22px;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+    .license-notes p + p {
+      margin-top: 6px;
+    }
     .contact-container {
       margin-top: 40px;
       padding: 20px 24px;
@@ -392,6 +463,79 @@
             <div class="guide-link">ユーザーマニュアルを開く →</div>
           </div>
         </a>
+      </div>
+    </section>
+
+    <section class="guide-section" aria-labelledby="license-title">
+      <div class="section-heading">
+        <div class="section-kicker">License Guide</div>
+        <h2 class="section-title" id="license-title">4種のライセンスの違い</h2>
+      </div>
+      <div class="license-card">
+        <p class="license-intro">
+          違いをひと言でいうと、一般商用は「個人が自作音源を販売する」、一般非商用は「個人が自作音源を収益化せず公開する」、体験版は「betaアイテムで試す」、プロフェッショナル商用は「法人・チームや、許諾を得た第三者音源も扱う」ためのライセンスです。
+        </p>
+        <div class="license-table-wrap" tabindex="0" role="region" aria-label="ライセンス比較表">
+          <table class="license-table">
+            <thead>
+              <tr>
+                <th scope="col">比較項目</th>
+                <th scope="col">一般商用</th>
+                <th scope="col">一般非商用</th>
+                <th scope="col">体験版</th>
+                <th scope="col">プロフェッショナル商用</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">向いている人</th>
+                <td>自作音源を販売・収益化したい個人、個人事業主</td>
+                <td>収益化せずに自作音源を公開したい個人</td>
+                <td>購入前に機能やアップロードを試したい個人</td>
+                <td>法人・団体・チーム、レーベル、出版社、受託制作者</td>
+              </tr>
+              <tr>
+                <th scope="row">扱える音源</th>
+                <td>本人が単独で権利を持ち、第三者へ管理を委託していない自作音源のみ</td>
+                <td>一般商用と同じく、自己管理の自作音源のみ</td>
+                <td>一般商用と同じく、自己管理の自作音源のみ</td>
+                <td>必要な権利・許諾を得ていれば、共同制作、カバー、管理委託、第三者提供・受託音源も可</td>
+              </tr>
+              <tr>
+                <th scope="row">営利利用</th>
+                <td><span class="ok">可</span></td>
+                <td><span class="no">不可</span><br>広告、宣伝、投げ銭、有償イベントなど間接的な収益化も不可</td>
+                <td><span class="ok">制限なし</span><br>ただし、アップロードはbeta限定</td>
+                <td><span class="ok">可</span></td>
+              </tr>
+              <tr>
+                <th scope="row">公開方法</th>
+                <td>productionアイテムとして公開可</td>
+                <td>非営利目的に限り、productionアイテムとして無償公開可</td>
+                <td><span class="no">betaアイテムのみ</span><br>関連する依存アイテムもすべてbeta限定</td>
+                <td>productionアイテムとして公開可</td>
+              </tr>
+              <tr>
+                <th scope="row">ストア販売</th>
+                <td><span class="ok">可</span></td>
+                <td><span class="no">不可</span></td>
+                <td><span class="no">不可</span><br>productionアイテムにできないため</td>
+                <td><span class="ok">可</span></td>
+              </tr>
+              <tr>
+                <th scope="row">利用者・端末</th>
+                <td>購入した本人のみ。同時利用は1台</td>
+                <td>一般商用と同じ</td>
+                <td>一般商用と同じ</td>
+                <td>契約で定めた人数・同時利用数の範囲で、法人や団体の許可利用者も利用可</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="license-notes">
+          <p>共通して、音源の権利確認・許諾取得は利用者の責任です。また、ソフトウェア本体の再配布、転売、第三者向けSaaS化などはできません。</p>
+          <p>この表は選びやすくするための要約です。実際の契約条件は、購入・利用時に提示される各ライセンス契約書と、共通の基礎条項である一般商用ライセンス契約書をご確認ください。</p>
+        </div>
       </div>
     </section>
 
