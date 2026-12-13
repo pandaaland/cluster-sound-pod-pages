@@ -1,5 +1,7 @@
 # cluster-sound-pod-pages
 
+![cluster Sound Album（Windows・macOS対応）長尺音源をクラフトアイテムに変換できる専用アプリ](./assets/poster.jpg)
+
 cluster-sound-pod 関連のプレゼンテーション・ドキュメントを GitHub Pages で配信するためのリポジトリです。
 
 ## 構成
