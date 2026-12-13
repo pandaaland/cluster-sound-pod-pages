@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cluster Sound Album - クラフトアイテムマニュアル</title>
+  <style>
+    :root {
+      --ink: #152033;
+      --muted: #5c667a;
+      --line: #d9e0eb;
+      --paper: #fff;
+      --soft: #f4f7fb;
+      --blue: #4867f3;
+      --purple: #8c5de8;
+      --cyan: #1cb5c9;
+      --warn: #fff4d8;
+      --warn-line: #e6ae2f;
+      --safe: #eaf9f5;
+      --safe-line: #23a886;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: #e8edf5; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      font-size: 10.3pt;
+      line-height: 1.65;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      position: relative;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10mm auto;
+      padding: 14mm 16mm 14mm;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 8px 30px rgb(26 39 68 / 12%);
+      page-break-after: always;
+    }
+
+    .page:last-child { page-break-after: auto; }
+
+    .page::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4mm;
+      content: "";
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8mm;
+      margin-bottom: 6mm;
+      padding-bottom: 4mm;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 1mm;
+      color: var(--blue);
+      font-size: 8pt;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: 22pt;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+    }
+
+    header .meta {
+      flex: 0 0 auto;
+      margin: 0;
+      color: var(--muted);
+      font-size: 8.5pt;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .lead {
+      margin: -1mm 0 5mm;
+      color: var(--muted);
+      font-size: 10.5pt;
+    }
+
+    .steps {
+      display: grid;
+      gap: 5mm;
+    }
+
+    .step {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .step-heading {
+      display: grid;
+      grid-template-columns: 11mm 1fr;
+      align-items: start;
+      gap: 3mm;
+      margin-bottom: 2.5mm;
+    }
+
+    .step-no {
+      display: grid;
+      width: 10mm;
+      height: 10mm;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      font-size: 12pt;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    h2 {
+      margin: -.5mm 0 .5mm;
+      font-size: 14pt;
+      line-height: 1.4;
+    }
+
+    .instruction { margin: 0; color: var(--muted); }
+
+    figure {
+      margin: 0;
+      padding: 2.5mm;
+      border: 1px solid var(--line);
+      border-radius: 3mm;
+      background: var(--soft);
+      text-align: center;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      max-height: 72mm;
+      object-fit: contain;
+      margin: auto;
+      border-radius: 1.5mm;
+    }
+
+    figure.hero img { max-height: 165mm; }
+
+    figcaption {
+      margin-top: 1.5mm;
+      color: var(--muted);
+      font-size: 7.8pt;
+      text-align: left;
+    }
+
+    footer {
+      position: absolute;
+      right: 16mm;
+      bottom: 7mm;
+      left: 16mm;
+      display: flex;
+      justify-content: space-between;
+      color: #7b8496;
+      font-size: 7.5pt;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      html { background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    @media screen and (max-width: 850px) {
+      .page { width: 100%; min-height: auto; margin: 0 0 12px; padding: 28px 22px 54px; }
+      header { align-items: flex-start; flex-direction: column; }
+      header .meta { text-align: left; }
+      footer { right: 22px; left: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page">
+      <header><div><p class="eyebrow">Craft Item Guide</p><h1>cluster Sound Album<br>クラフトアイテムマニュアル</h1></div><p class="meta">全23ステップ</p></header>
+      <p class="lead"><a href="../user-manual/index.html">ユーザーマニュアル</a>でアップロードしたアイテムを整理し、ワールドクラフトでアルバムを再生します。整理済みの方は<a href="#step-6">手順6</a>から始めてください。各画像をクリックすると拡大できます。</p>
+      <div class="steps">
+        <article class="step" id="step-1">
+          <div class="step-heading"><span class="step-no">1</span><div><h2>マイコンテンツを開く</h2><p class="instruction">アップロードに使ったアカウントでclusterのWebサイトにログインします。右上のプロフィール画像をクリックし、「マイコンテンツ」を選びます。</p></div></div>
+          <figure class="hero"><a href="01-my-contents.png"><img src="01-my-contents.png" alt="手順1　マイコンテンツを開く"></a><figcaption>右側のメニューで「マイコンテンツ」を選ぶと、中央に自分のコンテンツが表示されます。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>1 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 1</p><h1>クラフトアイテムの一覧を開く</h1></div><p class="meta">cluster Webサイト</p></header>
+      <div class="steps">
+        <article class="step" id="step-2">
+          <div class="step-heading"><span class="step-no">2</span><div><h2>クラフトアイテムを表示する</h2><p class="instruction">「マイコンテンツ」の上部で「クラフトアイテム」を選択します。</p></div></div>
+          <figure><a href="02-items.png"><img src="02-items.png" alt="手順2　クラフトアイテムを表示する"></a><figcaption>この例ではジャケット画像が4枚あり、残りは青い分割アイテムです。</figcaption></figure>
+        </article>
+        <article class="step" id="step-3">
+          <div class="step-heading"><span class="step-no">3</span><div><h2>編集モードに切り替える</h2><p class="instruction">一覧の右上にある「編集」をクリックします。</p></div></div>
+          <figure><a href="03-edit.png"><img src="03-edit.png" alt="手順3　編集モードに切り替える"></a><figcaption>「選択中」の件数が0の状態から、整理するアイテムを選びます。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>2 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 1</p><h1>分割アイテムを整理する</h1></div><p class="meta">cluster Webサイト</p></header>
+      <div class="steps">
+        <article class="step" id="step-4">
+          <div class="step-heading"><span class="step-no">4</span><div><h2>分割アイテムをアーカイブする</h2><p class="instruction">番号付きの青いアイテムだけを選択し、右上の「アーカイブ」をクリックします。</p></div></div>
+          <figure><a href="04-archive.png"><img src="04-archive.png" alt="手順4　分割アイテムをアーカイブする"></a><figcaption>例では26個を選択しています。分割数は音声の長さや曲数によって変わります。</figcaption></figure>
+        </article>
+        <article class="step" id="step-5">
+          <div class="step-heading"><span class="step-no">5</span><div><h2>アルバム本体と各曲を確認する</h2><p class="instruction">一覧にアルバム本体と曲名付きのアイテムが残っていることを確認します。</p></div></div>
+          <figure><a href="05-remaining-items.png"><img src="05-remaining-items.png" alt="手順5　アルバム本体と各曲を確認する"></a><figcaption>この例ではアルバム1個と3曲分が残ります。青いアイテムをワールドに置く必要はありません。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>3 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 2</p><h1>clusterアプリでホームに入る</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-6">
+          <div class="step-heading"><span class="step-no">6</span><div><h2>clusterアプリを起動する</h2><p class="instruction">Webサイトで使ったアカウントが表示されていることを確認し、「はじめる」をクリックします。</p></div></div>
+          <figure class="hero"><a href="06-launch.png"><img src="06-launch.png" alt="手順6　clusterアプリを起動する"></a><figcaption>アカウント名は画面中央のアイコンの下に表示されます。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>4 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 2</p><h1>ワールドクラフトを開く</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-7">
+          <div class="step-heading"><span class="step-no">7</span><div><h2>「クラフト」を選ぶ</h2><p class="instruction">ホーム画面右上のclusterアイコンからメニューを開きます。右端のハンマーにポインターを合わせ、「クラフト」と表示されたらクリックします。</p></div></div>
+          <figure><a href="07-open-craft.png"><img src="07-open-craft.png" alt="手順7　「クラフト」を選ぶ"></a><figcaption>ハンマーはカレンダーのすぐ下にあります。</figcaption></figure>
+        </article>
+        <article class="step" id="step-8">
+          <div class="step-heading"><span class="step-no">8</span><div><h2>新しいワールドを作る</h2><p class="instruction">左側の「ワールドクラフト」を選び、右上の「＋ ワールドをつくる」をクリックします。</p></div></div>
+          <figure><a href="08-world-list.png"><img src="08-world-list.png" alt="手順8　新しいワールドを作る"></a><figcaption>既存のワールドが中央に並びます。ここでは新規作成の手順を紹介します。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>5 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 2</p><h1>ワールドの作成とベータ設定</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-9">
+          <div class="step-heading"><span class="step-no">9</span><div><h2>ベースワールドを選ぶ</h2><p class="instruction">「Grid World」を選び、右側でワールド名を入力します。<br><strong>体験版</strong>の場合は「上級者向け機能」を開き、手順10に進みます。<br><strong>製品版</strong>の場合はベータ機能の設定が不要です。そのまま<a href="#step-11">手順11</a>に進みます。</p></div></div>
+          <figure><a href="09-base-world.png"><img src="09-base-world.png" alt="手順9　ベースワールドを選ぶ"></a><figcaption>「上級者向け機能」は「キャンセル」の下にあります。</figcaption></figure>
+        </article>
+        <article class="step" id="step-10">
+          <div class="step-heading"><span class="step-no">10</span><div><h2>【体験版のみ】ベータ機能を有効にする</h2><p class="instruction">体験版のアイテムを使うには、ワールドの作成前に「ベータの有効化」をオンにする必要があります。この設定はワールドの作成後には変更できません。</p></div></div>
+          <figure><a href="10-enable-beta.png"><img src="10-enable-beta.png" alt="手順10　【体験版のみ】ベータ機能を有効にする"></a><figcaption>スイッチが青くなり、チェックが付いたら、下の戻る矢印をクリックします。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>6 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 2</p><h1>ワールドでバッグを開く</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-11">
+          <div class="step-heading"><span class="step-no">11</span><div><h2>ワールドに入る</h2><p class="instruction">ワールド名を確認し、「スタート」をクリックします。</p></div></div>
+          <figure><a href="11-start-world.png"><img src="11-start-world.png" alt="手順11　ワールドに入る"></a><figcaption>ベータ機能をオンにすると、右上にフラスコのマークが表示されます。製品版ではこのマークがなくても進めます。</figcaption></figure>
+        </article>
+        <article class="step" id="step-12">
+          <div class="step-heading"><span class="step-no">12</span><div><h2>バッグを開く</h2><p class="instruction">ワールドに入ったら、画面下のアイテム欄の右端にあるバッグのアイコンをクリックします。</p></div></div>
+          <figure><a href="12-bag.png"><img src="12-bag.png" alt="手順12　バッグを開く"></a><figcaption>画面上部ではハンマーが選択され、アイテムを配置できる状態です。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>7 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 3</p><h1>自分のクラフトアイテムを表示する</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-13">
+          <div class="step-heading"><span class="step-no">13</span><div><h2>「つくったもの」を表示する</h2><p class="instruction">バッグの左側で「つくったもの」を選択します。</p></div></div>
+          <figure class="hero"><a href="13-created-items.png"><img src="13-created-items.png" alt="手順13　「つくったもの」を表示する"></a><figcaption>1曲だけ再生する場合は<a href="#step-14">手順14</a>、全曲を通して再生する場合は<a href="#step-15">手順15</a>に進みます。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>8 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 3</p><h1>単曲かアルバムを選ぶ</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-14">
+          <div class="step-heading"><span class="step-no">14</span><div><h2>1曲だけ再生するアイテムを置く場合</h2><p class="instruction">再生したい曲のジャケットを選び、右側に「曲名 Controller」と表示されたら「置く」をクリックします。手順15を飛ばして<a href="#step-16">手順16</a>に進みます。</p></div></div>
+          <figure><a href="14-track-controller.png"><img src="14-track-controller.png" alt="手順14　1曲だけ再生するアイテムを置く場合"></a><figcaption>「どんぱんだー節 Controller」を選ぶと、「どんぱんだー節」だけを再生できます。</figcaption></figure>
+        </article>
+        <article class="step" id="step-15">
+          <div class="step-heading"><span class="step-no">15</span><div><h2>全曲を通して再生するアルバムを置く場合</h2><p class="instruction">アップロード時に付けたアルバム名を探します。例では「My Album」を選び、「置く」をクリックします。</p></div></div>
+          <figure><a href="15-album.png"><img src="15-album.png" alt="手順15　全曲を通して再生するアルバムを置く場合"></a><figcaption>曲とアルバムのジャケットが似ていても、右側に表示される名前で区別できます。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>9 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 3</p><h1>アイテムの配置と単曲の再生</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-16">
+          <div class="step-heading"><span class="step-no">16</span><div><h2>床にアイテムを置く</h2><p class="instruction">手順14または15で選んだアイテムを置きたい場所に照準を合わせ、クリックして配置します。</p></div></div>
+          <figure><a href="16-place.png"><img src="16-place.png" alt="手順16　床に単曲のアイテムを置いた画面"></a><figcaption>画面例は単曲のアイテムです。アルバムを置いた場合は<a href="#step-18">手順18</a>に進みます。</figcaption></figure>
+        </article>
+        <article class="step" id="step-17">
+          <div class="step-heading"><span class="step-no">17</span><div><h2>選んだ曲が聞こえることを確認する</h2><p class="instruction">設置したアイテムに近づき、手順14で選んだ曲が聞こえることを確認します。</p></div></div>
+          <figure><a href="17-close-up.png"><img src="17-close-up.png" alt="手順17　選んだ曲が聞こえることを確認する"></a><figcaption>足元の立方体が単曲のアイテムです。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>10 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 4</p><h1>アルバムをプレイモードで操作する</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-18">
+          <div class="step-heading"><span class="step-no">18</span><div><h2>設置したアルバムを確認する</h2><p class="instruction">ここからはアルバムの再生手順です。手順15で選んだアルバムが床に置かれていることを確認します。</p></div></div>
+          <figure><a href="18-before-play.png"><img src="18-before-play.png" alt="手順18　設置したアルバムを確認する"></a><figcaption>アバターの右前にある小さなキューブがアルバム本体です。</figcaption></figure>
+        </article>
+        <article class="step" id="step-19">
+          <div class="step-heading"><span class="step-no">19</span><div><h2>プレイモードでオレンジ色の枠を確認する</h2><p class="instruction">画面上部の「▶」をクリックしてプレイモードに切り替えます。アルバムのキューブに近づき、ポインターを合わせます。</p></div></div>
+          <figure><a href="19-interact.png"><img src="19-interact.png" alt="手順19　プレイモードでオレンジ色の枠を確認する"></a><figcaption>キューブにオレンジ色の枠が表示されたら、インタラクトできる状態です。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>11 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 4</p><h1>アルバムの再生を始める</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-20">
+          <div class="step-heading"><span class="step-no">20</span><div><h2>1回だけクリックして再生開始を待つ</h2><p class="instruction">オレンジ色の枠が付いたキューブを<strong>1回だけクリック</strong>します。再生開始までに時間がかかる場合があります。もう一度クリックすると連続再生モードから切り替わってしまうので、音が出るまでそのまましばらくお待ちください。</p></div></div>
+          <figure><a href="20-playing.png"><img src="20-playing.png" alt="手順20　1回だけクリックして再生開始を待つ"></a><figcaption>アルバム本体のそばに曲のキューブが自動で現れ、準備が整うと1曲目が流れます。</figcaption></figure>
+        </article>
+        <article class="step" id="step-21">
+          <div class="step-heading"><span class="step-no">21</span><div><h2>再生中の曲を確認する</h2><p class="instruction">2個の立方体を近くから見てみましょう。右手前がアルバム本体、左奥が再生中の曲です。</p></div></div>
+          <figure><a href="21-current-track.png"><img src="21-current-track.png" alt="手順21　再生中の曲を確認する"></a><figcaption>左奥の1曲目と右手前のアルバムは、よく似たジャケットですが、上部のタイトルとパンダの絵が異なります。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>12 / 13</span></footer>
+    </section>
+
+    <section class="page">
+      <header><div><p class="eyebrow">Chapter 4</p><h1>曲の切り替えとアルバムの停止</h1></div><p class="meta">clusterアプリ</p></header>
+      <div class="steps">
+        <article class="step" id="step-22">
+          <div class="step-heading"><span class="step-no">22</span><div><h2>2曲目への切り替えを確認する</h2><p class="instruction">1曲目が終わると、自動で2曲目が始まります。左奥のキューブのジャケットが替わったことを確認します。</p></div></div>
+          <figure><a href="22-next-track.png"><img src="22-next-track.png" alt="手順22　2曲目への切り替えを確認する"></a><figcaption>右手前のアルバム本体は、曲が替わっても同じジャケットのままです。</figcaption></figure>
+        </article>
+        <article class="step" id="step-23">
+          <div class="step-heading"><span class="step-no">23</span><div><h2>3曲目の再生を確認する</h2><p class="instruction">2曲目が終わったら、左奥のキューブが3曲目のジャケットに替わり、3曲目が聞こえることを確認します。この例では3曲目が終わると、1曲目に戻って再生を繰り返します。</p></div></div>
+          <figure><a href="23-third-track.png"><img src="23-third-track.png" alt="手順23　左奥に3曲目のキューブ、右手前にアルバム本体が並ぶ画面"></a><figcaption>再生を止めるには、右手前のアルバム本体をもう一度クリックします。</figcaption></figure>
+        </article>
+      </div>
+      <footer><span>cluster Sound Album</span><span>13 / 13</span></footer>
+    </section>
+
+  </main>
+</body>
+</html>

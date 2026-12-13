@@ -18,6 +18,10 @@ const documents = [
     source: 'user-manual/index.html',
     output: 'output/pdf/cluster-sound-album-user-guide.pdf',
   },
+  {
+    source: 'craft-item-manual/index.html',
+    output: 'output/pdf/cluster-sound-album-craft-item-guide.pdf',
+  },
 ];
 
 function browserCandidates() {
